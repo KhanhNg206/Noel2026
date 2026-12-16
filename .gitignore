@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*adminsdk*.json
+*service-account*.json
+.firebase/
+.firebase-web-config.tmp.json
+firebase-rules-backup-*.json
+test-results/

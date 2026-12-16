@@ -1,0 +1,20 @@
+// CHỈ chèn bên trong match /databases/{database}/documents { ... }
+// Giữ NGUYÊN các match của web cũ. Không dùng snippet này thay toàn bộ Rules.
+match /christmasInvitations2026/mot-mua-noel-co-cau/{group}/{entry} {
+  function validResponse() {
+    return request.resource.data.keys().hasOnly(['day', 'note', 'year', 'visitorId', 'updatedAt'])
+      && (!('note' in request.resource.data) || (request.resource.data.note is string
+        && request.resource.data.note.size() <= 1000))
+      && request.resource.data.day in [20, 21, 22, 23, 24]
+      && request.resource.data.year == 2026
+      && request.resource.data.visitorId is string
+      && request.resource.data.visitorId.size() <= 100
+      && request.resource.data.updatedAt == request.time;
+  }
+  allow read: if group in ['responses', 'history'];
+  allow create: if group in ['responses', 'history'] && validResponse()
+    && (group != 'responses' || entry == request.resource.data.visitorId);
+  allow update: if group == 'responses' && validResponse()
+    && entry == request.resource.data.visitorId;
+  allow delete: if false;
+}
