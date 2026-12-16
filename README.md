@@ -67,7 +67,7 @@ Kiểm tra Rules ở Firebase Console → Firestore Database → Rules. Dùng Ru
 
 ## GitHub Pages — sau khi xem localhost
 
-Chưa deploy. Workflow `.github/workflows/deploy.yml` đã chuẩn bị để build/deploy khi push lên `main` hoặc chạy thủ công. Chỉ thực hiện các bước bên dưới sau khi đã duyệt demo localhost.
+Website đã triển khai tại https://khanhng206.github.io/Noel2026/. Repository: https://github.com/KhanhNg206/Noel2026. Workflow `.github/workflows/deploy.yml` tự build/deploy khi push lên `main` hoặc chạy thủ công. GitHub Pages đã chọn nguồn GitHub Actions; cấu hình Firebase Web được inject qua GitHub Secrets. Các bước dưới đây dùng khi thiết lập lại hoặc chuyển sang repo khác.
 
 1. Đẩy repo lên GitHub, không commit `.env.local`, JSON Admin SDK hay backup Rules.
 2. Settings → Pages → Source: GitHub Actions.
